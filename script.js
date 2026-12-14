@@ -1,4 +1,8 @@
 
+// ======================================
+// LLUVIA DE SATURNOS
+// ======================================
+
 const rain = document.getElementById("saturnRain");
 const totalSaturns = 25;
 
@@ -18,17 +22,36 @@ for (let i = 0; i < totalSaturns; i++) {
   rain.appendChild(saturn);
 }
 
-document.getElementById("startButton").addEventListener("click", () => {
-  const intro = document.getElementById("intro");
-  const gift = document.getElementById("gift");
 
+// ======================================
+// BOTÓN DE ENTRADA Y APARICIÓN DEL RAMO
+// ======================================
+
+const startButton = document.getElementById("startButton");
+const intro = document.getElementById("intro");
+const gift = document.getElementById("gift");
+const bouquetFrame = document.getElementById("bouquetFrame");
+
+startButton.addEventListener("click", () => {
+
+  startButton.disabled = true;
+
+  // Desaparece la pantalla inicial
   intro.classList.add("hide");
 
   window.setTimeout(() => {
+
     intro.hidden = true;
 
+    // Aparece el regalo
     gift.classList.add("show");
     gift.setAttribute("aria-hidden", "false");
 
+    // Comienza a formarse el ramo
+    window.setTimeout(() => {
+      bouquetFrame.classList.add("bloom");
+    }, 500);
+
   }, 650);
+
 });
