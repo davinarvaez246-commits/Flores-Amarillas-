@@ -5,20 +5,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#242329">
+
   <title>Una sorpresa para ti 🪐</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <div class="saturn-rain" id="saturnRain"></div>
 
+  <!-- PANTALLA DE INICIO -->
   <main class="intro" id="intro">
+
     <div class="intro-glow"></div>
+
     <p class="overline">UNA PEQUEÑA SORPRESA</p>
 
     <div class="planet">🪐</div>
@@ -36,8 +42,11 @@
     <p class="tiny-note">
       Toca el botón para descubrirlo
     </p>
+
   </main>
 
+
+  <!-- REGALO -->
   <main class="gift" id="gift" aria-hidden="true">
 
     <div class="message">
@@ -45,18 +54,91 @@
       <p>Te quiero mucho<br>muchísimo 🫶🏻</p>
     </div>
 
-    <div class="bouquet-frame">
-      <div class="photo-glow"></div>
 
-      <img
-  class="ramo"
-  src="./ramo-flores.jpg"
-  alt="Un hermoso ramo de girasoles"
->
-      <span class="sparkle sparkle-one">✦</span>
-      <span class="sparkle sparkle-two">✧</span>
-      <span class="sparkle sparkle-three">✦</span>
+    <!-- RAMO ANIMADO -->
+    <div class="bouquet-frame" id="bouquetFrame">
+
+      <div class="bouquet-glow"></div>
+
+      <!-- ENVOLTURA -->
+      <div class="wrapping">
+        <div class="paper paper-back"></div>
+        <div class="paper paper-left"></div>
+        <div class="paper paper-right"></div>
+      </div>
+
+      <!-- FLORES -->
+      <div class="flowers">
+
+        <div class="flower flower-1">
+          <div class="stem"></div>
+          <div class="leaves"><i></i><i></i></div>
+          <div class="tulip">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+
+        <div class="flower flower-2">
+          <div class="stem"></div>
+          <div class="leaves"><i></i><i></i></div>
+          <div class="tulip">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+
+        <div class="flower flower-3">
+          <div class="stem"></div>
+          <div class="leaves"><i></i><i></i></div>
+          <div class="tulip">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+
+        <div class="flower flower-4">
+          <div class="stem"></div>
+          <div class="leaves"><i></i><i></i></div>
+          <div class="tulip">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+
+        <div class="flower flower-5">
+          <div class="stem"></div>
+          <div class="leaves"><i></i><i></i></div>
+          <div class="tulip">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+
+        <div class="flower flower-6">
+          <div class="stem"></div>
+          <div class="leaves"><i></i><i></i></div>
+          <div class="tulip">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+
+        <div class="flower flower-7">
+          <div class="stem"></div>
+          <div class="leaves"><i></i><i></i></div>
+          <div class="tulip">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- LAZO -->
+      <div class="bouquet-ribbon">
+        <span></span>
+      </div>
+
+      <div class="bouquet-sparkles">
+        ✦　✧　✦
+      </div>
+
     </div>
+
 
     <p class="bottom-note">
       Un ramito de flores para alegrarte el día <span>♡</span>
@@ -65,5 +147,6 @@
   </main>
 
   <script src="script.js"></script>
+
 </body>
 </html>
