@@ -1,9 +1,11 @@
 
 :root {
-  --bg: #29282d;
-  --cream: #f8eee8;
-  --pink: #f0b5c4;
-  --muted: #d2c5c7;
+  --bg: #171522;
+  --cream: #fff0ee;
+  --pink: #f38ebc;
+  --pink-light: #ffc5e0;
+  --green: #438c50;
+  --muted: #d2c5d0;
 }
 
 * {
@@ -20,10 +22,14 @@ body {
   overflow: hidden;
   color: var(--cream);
   background:
-    radial-gradient(ellipse at 50% 42%, rgba(112, 91, 99, .35), transparent 57%),
-    linear-gradient(145deg, #343238 0%, #242329 52%, #302b32 100%);
+    radial-gradient(ellipse at 50% 42%, rgba(100, 64, 112, .32), transparent 60%),
+    linear-gradient(145deg, #211629, #15121e 55%, #211629);
   font-family: "DM Sans", sans-serif;
 }
+
+/* ==================================
+   LLUVIA DE SATURNOS
+================================== */
 
 .saturn-rain {
   position: fixed;
@@ -48,13 +54,19 @@ body {
     transform: translate3d(0,-8vh,0) rotate(-18deg);
     opacity: 0;
   }
+
   9% { opacity: var(--opacity); }
   88% { opacity: var(--opacity); }
+
   100% {
     transform: translate3d(var(--drift),112vh,0) rotate(28deg);
     opacity: 0;
   }
 }
+
+/* ==================================
+   PANTALLA INICIAL
+================================== */
 
 .intro, .gift {
   min-height: 100svh;
@@ -105,8 +117,13 @@ body {
 }
 
 @keyframes float {
-  0%,100% { transform: translateY(0) rotate(-8deg); }
-  50% { transform: translateY(-13px) rotate(8deg); }
+  0%,100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+
+  50% {
+    transform: translateY(-13px) rotate(8deg);
+  }
 }
 
 h1 {
@@ -140,13 +157,14 @@ h1 {
   margin-left: 7px;
 }
 
-.start-button:hover {
-  transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 12px 38px #e5a9bd55;
+.start-button:disabled {
+  opacity: .7;
 }
 
 @keyframes buttonPulse {
-  50% { box-shadow: 0 8px 38px #e5a9bd65; }
+  50% {
+    box-shadow: 0 8px 38px #e5a9bd65;
+  }
 }
 
 .tiny-note {
@@ -154,6 +172,10 @@ h1 {
   font-size: .72rem;
   margin-top: 17px;
 }
+
+/* ==================================
+   PANTALLA DEL REGALO
+================================== */
 
 .gift {
   position: fixed;
@@ -164,7 +186,7 @@ h1 {
   transform: translateY(18px) scale(.98);
   transition: opacity .9s ease, transform .9s ease, visibility .9s;
   justify-content: center;
-  gap: 14px;
+  gap: 10px;
 }
 
 .gift.show {
@@ -172,6 +194,10 @@ h1 {
   visibility: visible;
   transform: translateY(0) scale(1);
 }
+
+/* ==================================
+   MENSAJE
+================================== */
 
 .message {
   align-self: flex-start;
@@ -198,83 +224,403 @@ h1 {
 }
 
 @keyframes messageIn {
-  from { opacity: 0; transform: translate(-18px,12px); }
-  to { opacity: 1; transform: translate(0,0); }
+  from {
+    opacity: 0;
+    transform: translate(-18px,12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(0,0);
+  }
 }
+
+/* ==================================
+   ESCENARIO DEL RAMO
+================================== */
 
 .bouquet-frame {
   position: relative;
-  width: min( min(82vw, 430px), 58vh * .56 );
-  height: min(68vh, 720px);
-  min-height: 330px;
-  display: grid;
-  place-items: center;
-  margin-top: -5px;
+  width: min(88vw, 430px);
+  height: min(58vh, 490px);
+  min-height: 290px;
+  margin-top: 0;
+  isolation: isolate;
 }
 
-.photo-glow {
+.bouquet-glow {
   position: absolute;
-  inset: 10% 4%;
-  background: #e6a8b7;
-  filter: blur(55px);
-  opacity: .16;
+  inset: 15% 5%;
+  background: #ee8bc3;
+  filter: blur(65px);
+  opacity: .18;
+  border-radius: 50%;
+  z-index: -1;
 }
 
-.bouquet {
-  position: relative;
-  z-index: 1;
+/* ==================================
+   ENVOLTURA DEL RAMO
+================================== */
+
+.wrapping {
+  position: absolute;
+  width: 76%;
+  height: 36%;
+  left: 12%;
+  bottom: 8%;
+  z-index: 2;
+}
+
+.paper {
+  position: absolute;
+  bottom: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 55%;
-  border-radius: 5px;
-  box-shadow: 0 20px 65px #08070ba8;
-  border: 1px solid #ffffff24;
-  animation: bouquetFloat 5s ease-in-out infinite, photoReveal 1.2s .15s both;
+  background: linear-gradient(130deg, #f9e3b9, #d6ae78, #fff0cd);
+  clip-path: polygon(50% 0, 100% 48%, 64% 100%, 36% 100%, 0 48%);
+  opacity: 0;
+  transform: scale(.5);
+  transform-origin: bottom center;
 }
 
-@keyframes bouquetFloat {
-  0%,100% { transform: translateY(0) rotate(-.5deg); }
-  50% { transform: translateY(-8px) rotate(.5deg); }
+.bloom .paper {
+  animation: paperOpen 1.2s 2.6s forwards;
 }
 
-@keyframes photoReveal {
-  from { opacity: 0; clip-path: inset(10% 10% 10% 10%); }
-  to { opacity: 1; clip-path: inset(0 0 0 0); }
+.paper-back {
+  z-index: 0;
+  background: linear-gradient(120deg, #cba77c, #f6e0b9, #c59b70);
 }
 
-.sparkle {
-  position: absolute;
+.paper-left {
+  z-index: 1;
+  clip-path: polygon(50% 0, 100% 45%, 56% 100%, 0 45%);
+  transform-origin: bottom left;
+  background: linear-gradient(120deg, #fcebc9, #d9b68a);
+}
+
+.paper-right {
   z-index: 2;
-  color: #f7d8a0;
-  text-shadow: 0 0 15px #ffe5b4;
-  animation: sparkle 2.4s ease-in-out infinite;
+  clip-path: polygon(50% 0, 100% 45%, 44% 100%, 0 45%);
+  transform-origin: bottom right;
+  background: linear-gradient(120deg, #fff1d3, #c9a076);
 }
 
-.sparkle-one {
-  top: 7%;
-  right: -12px;
-  font-size: 1.7rem;
+@keyframes paperOpen {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
-.sparkle-two {
-  top: 42%;
-  left: -18px;
-  font-size: 1.4rem;
-  animation-delay: .8s;
+/* ==================================
+   FLORES
+================================== */
+
+.flowers {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
 }
 
-.sparkle-three {
-  bottom: 9%;
-  right: -16px;
+.flower {
+  position: absolute;
+  bottom: 25%;
+  width: 65px;
+  height: var(--height);
+  left: var(--x);
+  transform: translateX(-50%);
+}
+
+/* Tallo */
+
+.stem {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 7px;
+  height: 100%;
+  border-radius: 100% 100% 3px 3px;
+  background: linear-gradient(90deg, #286b37, #6da64b, #34773b);
+  transform: translateX(-50%) scaleY(0) rotate(var(--tilt));
+  transform-origin: bottom center;
+}
+
+.bloom .stem {
+  animation: stemGrow 1.5s var(--delay) cubic-bezier(.2,.8,.3,1) forwards;
+}
+
+@keyframes stemGrow {
+  to {
+    transform: translateX(-50%) scaleY(1) rotate(var(--tilt));
+  }
+}
+
+/* Hojas */
+
+.leaves {
+  position: absolute;
+  width: 100%;
+  height: 65%;
+  bottom: 5%;
+}
+
+.leaves i {
+  position: absolute;
+  width: 37px;
+  height: 17px;
+  background: linear-gradient(135deg, #83b94c, #26723c);
+  border-radius: 100% 0 100% 0;
+  opacity: 0;
+  transform: scale(0) rotate(0);
+}
+
+.leaves i:first-child {
+  left: -17px;
+  top: 45%;
+  transform-origin: right center;
+}
+
+.leaves i:last-child {
+  right: -17px;
+  top: 67%;
+  transform-origin: left center;
+}
+
+.bloom .leaves i:first-child {
+  animation: leafOpen .65s calc(var(--delay) + .9s) forwards;
+}
+
+.bloom .leaves i:last-child {
+  animation: leafOpen .65s calc(var(--delay) + 1.15s) forwards;
+}
+
+@keyframes leafOpen {
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(-20deg);
+  }
+}
+
+/* ==================================
+   PÉTALOS DE LOS TULIPANES
+================================== */
+
+.tulip {
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  width: 65px;
+  height: 75px;
+  transform: translateX(-50%) scale(0);
+  transform-origin: bottom center;
+  filter: drop-shadow(0 5px 7px #e66b9d55);
+}
+
+.bloom .tulip {
+  animation: tulipBloom .9s calc(var(--delay) + 1.15s) cubic-bezier(.2,.8,.3,1.2) forwards;
+}
+
+.tulip i {
+  position: absolute;
+  bottom: 0;
+  width: 27px;
+  height: 57px;
+  background: linear-gradient(90deg, #d94d91, #ffb2d9 48%, #e65c9e);
+  border: 1px solid #e875ae;
+  border-radius: 55% 55% 35% 35%;
+  box-shadow: inset 2px 2px 7px #fff6;
+}
+
+.tulip i:nth-child(1) {
+  left: 4px;
+  height: 49px;
+  transform: rotate(-28deg);
+}
+
+.tulip i:nth-child(2) {
+  left: 13px;
+  height: 65px;
+  transform: rotate(-12deg);
+  background: linear-gradient(90deg, #e76aa9, #ffc4e2, #e36aa7);
+}
+
+.tulip i:nth-child(3) {
+  left: 20px;
+  height: 70px;
+  z-index: 2;
+  background: linear-gradient(90deg, #e45b9c, #ffd1e9, #e45b9c);
+}
+
+.tulip i:nth-child(4) {
+  right: 12px;
+  height: 62px;
+  transform: rotate(13deg);
+  background: linear-gradient(90deg, #ed80b6, #ffcee5, #db5c9c);
+}
+
+.tulip i:nth-child(5) {
+  right: 3px;
+  height: 48px;
+  transform: rotate(28deg);
+}
+
+@keyframes tulipBloom {
+  0% {
+    transform: translateX(-50%) scale(0) rotate(-15deg);
+  }
+
+  70% {
+    transform: translateX(-50%) scale(1.12) rotate(4deg);
+  }
+
+  100% {
+    transform: translateX(-50%) scale(1) rotate(0);
+  }
+}
+
+/* ==================================
+   POSICIÓN DE CADA FLOR
+================================== */
+
+.flower-1 {
+  --x: 25%;
+  --height: 52%;
+  --delay: .15s;
+  --tilt: -9deg;
+  z-index: 3;
+}
+
+.flower-2 {
+  --x: 43%;
+  --height: 72%;
+  --delay: .65s;
+  --tilt: -3deg;
+  z-index: 5;
+}
+
+.flower-3 {
+  --x: 69%;
+  --height: 68%;
+  --delay: 1s;
+  --tilt: 7deg;
+  z-index: 4;
+}
+
+.flower-4 {
+  --x: 87%;
+  --height: 49%;
+  --delay: .35s;
+  --tilt: 12deg;
+  z-index: 3;
+}
+
+.flower-5 {
+  --x: 12%;
+  --height: 46%;
+  --delay: 1.25s;
+  --tilt: -14deg;
+  z-index: 2;
+}
+
+.flower-6 {
+  --x: 57%;
+  --height: 55%;
+  --delay: 1.5s;
+  --tilt: 5deg;
+  z-index: 6;
+}
+
+.flower-7 {
+  --x: 76%;
+  --height: 43%;
+  --delay: .85s;
+  --tilt: 15deg;
+  z-index: 2;
+}
+
+/* ==================================
+   LAZO
+================================== */
+
+.bouquet-ribbon {
+  position: absolute;
+  width: 72px;
+  height: 22px;
+  left: 50%;
+  bottom: 22%;
+  transform: translateX(-50%) scale(0);
+  z-index: 7;
+  background: linear-gradient(90deg, #b78bd3, #f0c9ed, #b78bd3);
+  border-radius: 5px;
+  box-shadow: 0 2px 12px #e5b5ef77;
+}
+
+.bloom .bouquet-ribbon {
+  animation: ribbonAppear .7s 4s forwards;
+}
+
+.bouquet-ribbon span::before,
+.bouquet-ribbon span::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  width: 30px;
+  height: 25px;
+  border: 5px solid #e2b8e7;
+  border-radius: 50% 50% 0 50%;
+}
+
+.bouquet-ribbon span::before {
+  left: -23px;
+  transform: rotate(25deg);
+}
+
+.bouquet-ribbon span::after {
+  right: -23px;
+  transform: rotate(65deg);
+}
+
+@keyframes ribbonAppear {
+  to {
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+/* ==================================
+   DESTELLOS
+================================== */
+
+.bouquet-sparkles {
+  position: absolute;
+  inset: 15% 0 auto;
+  color: #ffe5b7;
   font-size: 1.2rem;
-  animation-delay: 1.3s;
+  letter-spacing: 15px;
+  opacity: 0;
+  z-index: 8;
+  text-shadow: 0 0 15px #fff1c9;
+}
+
+.bloom .bouquet-sparkles {
+  animation: sparkle 2.5s 4.5s ease-in-out infinite;
 }
 
 @keyframes sparkle {
-  0%,100% { opacity: .25; transform: scale(.7) rotate(0); }
-  50% { opacity: 1; transform: scale(1.25) rotate(35deg); }
+  0%,100% {
+    opacity: .2;
+    transform: scale(.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
 }
+
+/* ==================================
+   TEXTO INFERIOR
+================================== */
 
 .bottom-note {
   margin: 5px 0 0;
@@ -288,21 +634,37 @@ h1 {
   color: #f2b4c5;
 }
 
+/* ==================================
+   RESPONSIVE
+================================== */
+
 @media (max-height: 650px) {
-  .gift { gap: 8px; }
-  .message { font-size: 1.45rem; }
-  .bouquet-frame {
-    height: 57vh;
-    min-height: 250px;
+  .gift {
+    gap: 5px;
   }
-  .bottom-note { font-size: .7rem; }
+
+  .message {
+    font-size: 1.45rem;
+  }
+
+  .bouquet-frame {
+    height: 53vh;
+    min-height: 245px;
+  }
+
+  .bottom-note {
+    font-size: .7rem;
+  }
 }
 
 @media (min-width: 700px) {
-  .gift { gap: 12px; }
+  .gift {
+    gap: 12px;
+  }
+
   .bouquet-frame {
-    height: min(65vh, 700px);
+    height: min(60vh, 490px);
     width: min(55vw, 430px);
   }
-}
-
+  }
+  
